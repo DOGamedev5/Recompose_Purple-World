@@ -1,0 +1,16 @@
+[gd_resource type="Environment" format=3 uid="uid://bj7e7qewkk3fm"]
+
+[resource]
+background_mode = 3
+background_color = Color(0.11711631, 0.042480476, 0.15104169, 1)
+background_energy_multiplier = 8.0
+background_canvas_max_layer = 2
+ambient_light_source = 2
+ambient_light_color = Color(0.9947917, 0.2953288, 0.317187, 1)
+ambient_light_energy = 1.2
+reflected_light_source = 1
+glow_enabled = true
+glow_bloom = 0.2
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 0.6

@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfwv76glwpxrm"]
+
+[ext_resource type="PackedScene" uid="uid://bkt0pafimoodd" path="res://entities/player/playerNormal/PlayerNormal.tscn" id="1_3nl8l"]
+
+[node name="Test" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(0, 0, 0, 128, 448, 128, 448, -112, 336, 0, 208, 0, 208, 32, 128, 32, 64, 0)
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.5529412, 0.38406867, 0.13725491, 1)
+polygon = PackedVector2Array(0, 0, 0, 128, 448, 128, 448, -112, 336, 0, 208, 0, 208, 32, 128, 32, 64, 0)
+
+[node name="PlayerNormal" parent="." instance=ExtResource("1_3nl8l")]
+position = Vector2(32, 0)

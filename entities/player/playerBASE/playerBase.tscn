@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdkua2me3yl6u"]
+
+[ext_resource type="Script" uid="uid://bp16h55agu7mf" path="res://entities/player/playerBASE/playerBase.gd" id="1_5082j"]
+
+[node name="PlayerBase" type="CharacterBody2D"]
+floor_constant_speed = true
+script = ExtResource("1_5082j")

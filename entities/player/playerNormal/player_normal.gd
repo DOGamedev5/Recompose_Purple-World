@@ -1,6 +1,16 @@
 extends PlayerBase
 
 @onready var stateMachine = $StateMachine
+@onready var hurtboxes := [
+	$rollArea
+]
+@onready var collision := $CollisionShape2D
+@onready var hitboxShape := [
+	$HitboxArea/down,
+	$HitboxArea/up
+]
+@onready var hitbox := $HitboxArea
+@onready var insideDetect := $inside
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -28,19 +38,15 @@ func _physics_process(delta: float) -> void:
 	animationTree["parameters/NORMAL/WALK/TimeScale/scale"] = abs(velocity.x) / MAXSPEED * 2
 	jumpBuffer -= delta
 	
-	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		if onFloorTimer > 0: onFloorTimer -= delta
 	else:
 		onFloorTimer = onFLoorMaxTimer
-	# Handle jump.
-	#if shouldJump() and canJump():
-		#velocity.y = JUMP_VELOCITY
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	$sprite.flip_h = fliped
+	var flipMultiply = 1 - (2*int(fliped))
+	hurtboxes[0].position.x = flipMultiply * 16
 
 	move_and_slide()
 	
@@ -79,15 +85,11 @@ func rotateSprite(delta):
 			angle = velocity.angle()
 			if velocity.x < 0:
 				angle += PI
-	#else:
-		#var collision := get_last_slide_collision()
-		#if collision:
-			#$sprite.position.y = to_local(collision.get_position()).y
 	
 	$sprite.rotation = lerp_angle($sprite.rotation, angle, weight * delta)
 
 func shouldJump():
-	return Input.is_action_just_pressed("ui_accept") or jumpBuffer > 0
+	return (Input.is_action_just_pressed("ui_accept") or jumpBuffer > 0) and not insideDetect.is_colliding()
 
 func canJump() -> bool:
 	return onFloorTimer > 0

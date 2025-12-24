@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://bkruq1cdr5gq8"]
+[gd_scene load_steps=63 format=3 uid="uid://bkruq1cdr5gq8"]
 
 [ext_resource type="Script" uid="uid://cqfawiijf1uhl" path="res://entities/player/playerNormal/player_normal.gd" id="1_yefk7"]
 [ext_resource type="Texture2D" uid="uid://l6f4qthcd2rd" path="res://entities/player/playerNormal/sprites/lodrofo/IDLE/lodrofoIdle.png" id="2_3gti1"]
@@ -13,6 +13,9 @@
 [ext_resource type="Script" uid="uid://fbwt5avijvjf" path="res://entities/player/playerNormal/scripts/jump.gd" id="11_tw45c"]
 [ext_resource type="Script" uid="uid://dardkof5541iw" path="res://entities/player/playerNormal/scripts/fall.gd" id="12_0x21g"]
 [ext_resource type="Script" uid="uid://c3jwtxoov6e56" path="res://entities/player/playerNormal/scripts/roll.gd" id="13_3gti1"]
+[ext_resource type="Script" uid="uid://b23trac8lcne6" path="res://classes/attackSystem/hurtboxSystem.gd" id="14_fb7ky"]
+[ext_resource type="Script" uid="uid://ck6jtwml5s2j6" path="res://classes/attackSystem/damageInfo.gd" id="15_h1khl"]
+[ext_resource type="Script" uid="uid://c8r1jy8v1xblh" path="res://classes/attackSystem/hitboxSystem.gd" id="16_h1khl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_22rkg"]
 radius = 7.0
@@ -405,16 +408,31 @@ states/STOPPING/position = Vector2(538.6666, -70.4092)
 states/WALK/node = SubResource("AnimationNodeBlendTree_0gjr1")
 states/WALK/position = Vector2(764, 20.320992)
 transitions = ["WALK", "IDLE", SubResource("AnimationNodeStateMachineTransition_dgb2i"), "IDLE", "WALK", SubResource("AnimationNodeStateMachineTransition_kiqyi"), "IDLE", "JUMP", SubResource("AnimationNodeStateMachineTransition_g3eq6"), "JUMP", "WALK", SubResource("AnimationNodeStateMachineTransition_sbaqr"), "WALK", "JUMP", SubResource("AnimationNodeStateMachineTransition_c4lnc"), "JUMP", "IDLE", SubResource("AnimationNodeStateMachineTransition_u5yp0"), "JUMP", "FALL", SubResource("AnimationNodeStateMachineTransition_58f1g"), "FALL", "JUMP", SubResource("AnimationNodeStateMachineTransition_rgenr"), "FALL", "WALK", SubResource("AnimationNodeStateMachineTransition_wci2j"), "FALL", "IDLE", SubResource("AnimationNodeStateMachineTransition_rng1i"), "IDLE", "FALL", SubResource("AnimationNodeStateMachineTransition_yjchj"), "WALK", "FALL", SubResource("AnimationNodeStateMachineTransition_jrnl0"), "STOPPING", "IDLE", SubResource("AnimationNodeStateMachineTransition_5017q"), "IDLE", "STOPPING", SubResource("AnimationNodeStateMachineTransition_urphc"), "STOPPING", "JUMP", SubResource("AnimationNodeStateMachineTransition_moq8g"), "JUMP", "STOPPING", SubResource("AnimationNodeStateMachineTransition_imes0"), "STOPPING", "WALK", SubResource("AnimationNodeStateMachineTransition_70ujk"), "WALK", "STOPPING", SubResource("AnimationNodeStateMachineTransition_gat4t"), "STOPPING", "FALL", SubResource("AnimationNodeStateMachineTransition_2s1nb"), "FALL", "STOPPING", SubResource("AnimationNodeStateMachineTransition_2w68g"), "WALK", "ROLL", SubResource("AnimationNodeStateMachineTransition_xavav"), "ROLL", "IDLE", SubResource("AnimationNodeStateMachineTransition_3gti1")]
-graph_offset = Vector2(0, -221.74254)
+graph_offset = Vector2(0, 7.570358)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2iqg5"]
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_sbaqr"]
 states/End/position = Vector2(894.6667, 114.22222)
 states/NORMAL/node = SubResource("AnimationNodeStateMachine_g3eq6")
-states/NORMAL/position = Vector2(570.6666, 143.33334)
+states/NORMAL/position = Vector2(570.6666, 144.66667)
 states/Start/position = Vector2(266.66666, 114.666664)
 transitions = ["Start", "NORMAL", SubResource("AnimationNodeStateMachineTransition_2iqg5")]
+
+[sub_resource type="Resource" id="Resource_hq7fo"]
+script = ExtResource("15_h1khl")
+damage = 60
+knockback = 4
+metadata/_custom_type_script = "uid://ck6jtwml5s2j6"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g606s"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hq7fo"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_js0if"]
+size = Vector2(16, 16)
 
 [node name="PlayerNormal" type="CharacterBody2D"]
 floor_constant_speed = true
@@ -481,3 +499,31 @@ offset_top = -56.0
 offset_right = 16.0
 offset_bottom = -33.0
 text = "a"
+
+[node name="rollArea" type="Area2D" parent="."]
+visible = false
+position = Vector2(16, 0)
+script = ExtResource("14_fb7ky")
+damageInfo = SubResource("Resource_hq7fo")
+metadata/_custom_type_script = "uid://b23trac8lcne6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rollArea"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_g606s")
+
+[node name="HitboxArea" type="Area2D" parent="."]
+visible = false
+script = ExtResource("16_h1khl")
+metadata/_custom_type_script = "uid://c8r1jy8v1xblh"
+
+[node name="down" type="CollisionShape2D" parent="HitboxArea"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_hq7fo")
+
+[node name="up" type="CollisionShape2D" parent="HitboxArea"]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_js0if")
+
+[node name="inside" type="RayCast2D" parent="."]
+position = Vector2(0, -15)
+target_position = Vector2(0, -16)

@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://b3sett4rdpkei"]
+
+[ext_resource type="Script" uid="uid://qa83n5pue531" path="res://objects/destrutiveBlocks/normal/32x32/destructive_block.gd" id="1_hibg2"]
+[ext_resource type="Texture2D" uid="uid://bnn5sqwqx1q5j" path="res://objects/destrutiveBlocks/normal/32x32/block.png" id="1_unpb1"]
+[ext_resource type="Script" uid="uid://c8r1jy8v1xblh" path="res://classes/attackSystem/hitboxSystem.gd" id="3_gktky"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hibg2"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w5cbe"]
+size = Vector2(32, 32)
+
+[node name="DestructiveBlock" type="StaticBody2D"]
+script = ExtResource("1_hibg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_hibg2")
+
+[node name="Block" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+texture = ExtResource("1_unpb1")
+hframes = 2
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+rect = Rect2(-16, -32, 32, 32)
+
+[node name="HitboxArea" type="Area2D" parent="."]
+script = ExtResource("3_gktky")
+metadata/_custom_type_script = "uid://c8r1jy8v1xblh"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxArea"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_w5cbe")
+
+[connection signal="hurted" from="HitboxArea" to="." method="_on_hitbox_area_hurted"]
